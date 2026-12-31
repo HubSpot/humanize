@@ -81,6 +81,9 @@ Humanize.intword(10, 'still a nop', 1)
 Converts an integer into its most compact representation. Decimal precision is ignored for all integers, n, such that abs(n) < 1000.
 
 ```javascript
+Humanize.compactInteger(-44604)
+// "-45k"
+
 Humanize.compactInteger(123456789, 1)
 // "123.5M"
 
