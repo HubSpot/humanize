@@ -21,6 +21,15 @@ describe('Millions as word', () => {
 });
 
 describe('compactInteger tests', () => {
+  it('rounds compact values at zero precision for either sign', () => {
+    expect(Humanize.compactInteger(-44604)).toEqual('-45k');
+    expect(Humanize.compactInteger(44604, 0)).toEqual('45k');
+    expect(Humanize.compactInteger(-44499)).toEqual('-44k');
+    expect(Humanize.compactInteger(14500000)).toEqual('15M');
+    expect(Humanize.compactInteger(-14500000)).toEqual('-15M');
+    expect(Humanize.compactInteger(-44604, 1)).toEqual('-44.6k');
+  });
+
   it('should string small numbers', () => {
     expect(Humanize).toBeDefined();
     expect(Humanize.compactInteger(999)).toEqual('999');

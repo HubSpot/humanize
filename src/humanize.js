@@ -125,15 +125,8 @@
         decimalPart += `${ Array(decimals - decimalPart.length + 1).join('0') }`;
       }
 
-      let output;
-      if (decimals === 0) {
-        output = `${ signString }${ wholePart }${ bigNumPrefixes[numberLengths.indexOf(length)] }`;
-      } else {
-        const outputNumber = Number(`${ wholePart }.${ decimalPart }`).toFixed(decimals);
-        output = `${ signString }${ outputNumber }${ bigNumPrefixes[numberLengths.indexOf(length)] }`;
-      }
-
-      return output;
+      const outputNumber = Number(`${ wholePart }.${ decimalPart }`).toFixed(decimals);
+      return `${ signString }${ outputNumber }${ bigNumPrefixes[numberLengths.indexOf(length)] }`;
     },
 
     // Converts an integer to a string containing commas every three digits.
